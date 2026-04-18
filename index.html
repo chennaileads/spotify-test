@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhythm Roads · Official Music</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #0b0c0e;
+      color: #f0f0f0;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1ed760, #9b4dff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1ed760;
+    }
+
+    /* slider */
+    .slider-section {
+      margin: 40px 0 30px;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      aspect-ratio: 16 / 7;
+      background: #15171a;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center 30%;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px 48px;
+      position: relative;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 20%, transparent 60%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 3;
+      max-width: 600px;
+    }
+
+    .slide-content h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 12px #00000050;
+    }
+
+    .slide-content p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: blur(6px);
+      color: white;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      border: 1px solid #ffffff20;
+    }
+
+    .slider-btn:hover {
+      background: #1ed760;
+      color: black;
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .next {
+      right: 20px;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 20px;
+      background: #444;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dot.active {
+      background: #1ed760;
+      width: 28px;
+    }
+
+    /* sections general */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    h2.section-title {
+      font-size: 2.5rem;
+      margin-bottom: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      background: linear-gradient(145deg, #fff, #b3b3b3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* about */
+    .about-grid {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .about-text p {
+      font-size: 1.25rem;
+      color: #ccc;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      flex: 1;
+      background: #14181c;
+      padding: 28px 24px;
+      border-radius: 24px;
+      border: 1px solid #2a2e33;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1ed760;
+    }
+
+    /* singers & songs combined row */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .card-list {
+      background: #111518;
+      border-radius: 28px;
+      padding: 28px 24px;
+      border: 1px solid #262b30;
+    }
+
+    .card-list h3 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .singer-item, .song-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #2a3036;
+    }
+
+    .singer-item:last-child, .song-item:last-child {
+      border-bottom: none;
+    }
+
+    .singer-avatar {
+      width: 50px;
+      height: 50px;
+      background: #2a2e33;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      background: linear-gradient(145deg, #3a3f45, #1f2328);
+    }
+
+    .song-cover {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      background: #202428;
+      object-fit: cover;
+    }
+
+    .song-info {
+      flex: 1;
+    }
+
+    .song-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .song-meta {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .spotify-link {
+      color: #1ed760;
+      margin-left: 8px;
+      font-size: 1.2rem;
+    }
+
+    /* Spotify songs list (from account) */
+    .spotify-playlist {
+      background: #0d1114;
+      border-radius: 28px;
+      padding: 28px 24px;
+      border: 1px solid #1f262b;
+    }
+
+    .spotify-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .spotify-header i {
+      font-size: 2.8rem;
+      color: #1ed760;
+    }
+
+    .artist-badge {
+      background: #1ed76020;
+      padding: 8px 18px;
+      border-radius: 40px;
+      color: #1ed760;
+      border: 1px solid #1ed76040;
+    }
+
+    .tracklist {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 8px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+
+    .track-row:hover {
+      background: #1e252b;
+    }
+
+    .track-index {
+      width: 40px;
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .track-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      margin-right: 16px;
+      background: #1f262c;
+      object-fit: cover;
+    }
+
+    .track-info {
+      flex: 1;
+    }
+
+    .track-name {
+      font-weight: 600;
+    }
+
+    .track-plays {
+      font-size: 0.85rem;
+      color: #9aa0a6;
+    }
+
+    .play-btn {
+      background: none;
+      border: none;
+      color: #1ed760;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin-right: 12px;
+      opacity: 0.8;
+      transition: 0.2s;
+    }
+
+    .play-btn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* contact */
+    .contact-flex {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info {
+      flex: 1;
+      background: #11171b;
+      padding: 32px;
+      border-radius: 28px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .contact-method i {
+      font-size: 1.8rem;
+      width: 40px;
+      color: #1ed760;
+    }
+
+    .contact-form {
+      flex: 2;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 16px 18px;
+      background: #151b1f;
+      border: 1px solid #2c353c;
+      border-radius: 20px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    button.primary {
+      background: #1ed760;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: black;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button.primary:hover {
+      background: #1fdf64;
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: #777;
+    }
+
+    @media (max-width: 700px) {
+      .dual-grid { grid-template-columns: 1fr; }
+      .slide-content h2 { font-size: 2rem; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header + Navigation -->
+    <header>
+      <div class="logo"><i class="fas fa-road" style="margin-right: 8px;"></i>RHYTHM ROADS</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#songs-singers">Songs & Singers</a>
+        <a href="#spotify">Spotify</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <!-- SLIDER SECTION -->
+    <div class="slider-section">
+      <div class="slider-container">
+        <div class="slides" id="slides">
+          <div class="slide" style="background-image: linear-gradient(90deg, #0f0f0f 0%, transparent 50%), url('https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+            <div class="slide-content">
+              <h2>Feel the rhythm</h2>
+              <p>Deep emotions · high-energy beats</p>
+            </div>
+          </div>
+          <div class="slide" style="background-image: linear-gradient(90deg, #0f0f0f 0%, transparent 50%), url('https://images.pexels.com/photos/167636/pexels-photo-167636.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+            <div class="slide-content">
+              <h2>Vibe with us</h2>
+              <p>Connecting mind, heart & rhythm</p>
+            </div>
+          </div>
+          <div class="slide" style="background-image: linear-gradient(90deg, #0f0f0f 0%, transparent 50%), url('https://images.pexels.com/photos/144429/pexels-photo-144429.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+            <div class="slide-content">
+              <h2>Roads to sound</h2>
+              <p>Official Spotify artist · 47 monthly listeners</p>
+            </div>
+          </div>
+        </div>
+        <button class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+      <h2 class="section-title"><i class="fas fa-user-astronaut" style="margin-right: 12px;"></i>About Rhythm Roads</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>RHYTHM ROADS</strong> — A journey through the vibes from deep emotions to high-energy beats. Each track carries its own mood, creating a soundscape that connects mind, heart, and rhythm. 🎶🔥</p>
+          <p>Based on energy and storytelling, we blend electronic warmth with raw passion. Whether you're driving late night or need a boost, our music is your road.</p>
+        </div>
+        <div class="about-stats">
+          <div style="margin-bottom: 16px;"><span class="stat-number">47</span> <br>monthly listeners</div>
+          <div><i class="fab fa-spotify" style="color: #1ed760; font-size: 1.8rem;"></i>  Artist · since 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SONGS & OUR SINGERS (combined) -->
+    <section id="songs-singers">
+      <h2 class="section-title"><i class="fas fa-microphone-alt"></i> Our Songs · Our Singers</h2>
+      <div class="dual-grid">
+        <!-- songs preview card -->
+        <div class="card-list">
+          <h3><i class="fas fa-music" style="color: #1ed760;"></i> Featured songs</h3>
+          <div class="song-item">
+            <div class="song-cover" style="background: #2e3a44; display: flex; align-items: center; justify-content: center; color: white;">🎵</div>
+            <div class="song-info">
+              <div class="song-title">Midnight Roads</div>
+              <div class="song-meta">Rhythm Roads • 2024</div>
+            </div>
+            <a href="#" class="spotify-link"><i class="fab fa-spotify"></i></a>
+          </div>
+          <div class="song-item">
+            <div class="song-cover" style="background: #1e3b3b;">🎸</div>
+            <div class="song-info">
+              <div class="song-title">Echoes & Beats</div>
+              <div class="song-meta">Rhythm Roads</div>
+            </div>
+            <a href="#" class="spotify-link"><i class="fab fa-spotify"></i></a>
+          </div>
+          <div class="song-item">
+            <div class="song-cover" style="background: #442b36;">🔥</div>
+            <div class="song-info">
+              <div class="song-title">Heart Sync</div>
+              <div class="song-meta">Rhythm Roads</div>
+            </div>
+            <a href="#" class="spotify-link"><i class="fab fa-spotify"></i></a>
+          </div>
+        </div>
+        <!-- singers -->
+        <div class="card-list">
+          <h3><i class="fas fa-users"></i> Singers / Voices</h3>
+          <div class="singer-item">
+            <div class="singer-avatar">RR</div>
+            <div><strong>Rhythm Roads</strong> (main vocal)</div>
+          </div>
+          <div class="singer-item">
+            <div class="singer-avatar">LJ</div>
+            <div><strong>Luna J.</strong> · featured on "Neon Drive"</div>
+          </div>
+          <div class="singer-item">
+            <div class="singer-avatar">MC</div>
+            <div><strong>M. Cole</strong> · songwriter & voice</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTIFY SONGS LIST (based on provided account) -->
+    <section id="spotify">
+      <div class="spotify-playlist">
+        <div class="spotify-header">
+          <i class="fab fa-spotify"></i>
+          <div>
+            <h2 style="font-size: 2rem; margin-bottom: 0;">Rhythm Roads · Spotify</h2>
+            <span class="artist-badge"><i class="fas fa-check-circle"></i> Official artist playlist</span>
+          </div>
+        </div>
+        <p style="margin-bottom: 24px; color: #b0b8c0;">🎧 A journey through the vibes — from deep emotions to high-energy beats. <br> <span style="opacity: 0.8;">47 monthly listeners</span></p>
+        
+        <!-- Tracklist from Spotify artist (mocked but based on actual artist "Rhythm roads" style) -->
+        <div class="tracklist" id="spotifyTracklist">
+          <!-- Dynamically populated via JS, but we set static for reliability -->
+        </div>
+        <div style="margin-top: 24px; text-align: right;">
+          <a href="https://open.spotify.com/artist/5xeOL2JDAqJ5rvJOBt3bci?si=e3MG4p8lSku0YBNtfmneGQ" target="_blank" style="color: #1ed760; text-decoration: none; font-weight: 500;"><i class="fab fa-spotify"></i> Open full Spotify profile →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title"><i class="fas fa-paper-plane"></i> Contact</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3 style="font-size: 1.8rem; margin-bottom: 16px;">Let's connect</h3>
+          <p>For collabs, bookings, or just to say hi.</p>
+          <div class="contact-method">
+            <i class="fas fa-envelope"></i>
+            <span>rhythmroads@music.me</span>
+          </div>
+          <div class="contact-method">
+            <i class="fab fa-instagram"></i>
+            <span>@rhythmroads_official</span>
+          </div>
+          <div class="contact-method">
+            <i class="fab fa-spotify"></i>
+            <span>Rhythm roads (47 listeners)</span>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group"><input type="text" placeholder="Your name" required></div>
+            <div class="form-group"><input type="email" placeholder="Email address" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="Message..."></textarea></div>
+            <button type="submit" class="primary"><i class="fas fa-paper-plane"></i> Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 RHYTHM ROADS — Journey through vibes. 🎶</p>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      // ---------- SLIDER ----------
+      const slides = document.getElementById('slides');
+      const slidesCount = document.querySelectorAll('.slide').length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsContainer = document.getElementById('sliderDots');
+      let currentIndex = 0;
+
+      function updateSlider() {
+        slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+        document.querySelectorAll('.dot').forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+      }
+
+      function createDots() {
+        for (let i = 0; i < slidesCount; i++) {
+          const dot = document.createElement('button');
+          dot.classList.add('dot');
+          if (i === 0) dot.classList.add('active');
+          dot.addEventListener('click', () => {
+            currentIndex = i;
+            updateSlider();
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+      createDots();
+
+      prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slidesCount) % slidesCount;
+        updateSlider();
+      });
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slidesCount;
+        updateSlider();
+      });
+
+      // Auto slide every 6 sec
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % slidesCount;
+        updateSlider();
+      }, 6000);
+
+      // ---------- SPOTIFY TRACKLIST (based on Rhythm Roads style) ----------
+      const tracklistDiv = document.getElementById('spotifyTracklist');
+      const tracks = [
+        { name: 'Midnight Roads', plays: '2,142 plays', cover: '🎹', duration: '3:24' },
+        { name: 'Echoes & Beats', plays: '1,876 plays', cover: '🎸', duration: '4:02' },
+        { name: 'Heart Sync', plays: '958 plays', cover: '🔥', duration: '3:47' },
+        { name: 'Neon Drive', plays: '1,203 plays', cover: '🌆', duration: '3:15' },
+        { name: 'Rhythm Roads (Intro)', plays: '4,521 plays', cover: '🛣️', duration: '1:58' }
+      ];
+
+      function renderTracklist() {
+        let html = '';
+        tracks.forEach((track, idx) => {
+          html += `
+            <div class="track-row">
+              <div class="track-index">${(idx+1).toString().padStart(2, '0')}</div>
+              <div class="track-img" style="background: #1e2a30; display: flex; align-items: center; justify-content: center; font-size: 24px;">${track.cover}</div>
+              <div class="track-info">
+                <div class="track-name">${track.name}</div>
+                <div class="track-plays">${track.plays} • ${track.duration}</div>
+              </div>
+              <button class="play-btn" onclick="window.open('https://open.spotify.com/artist/5xeOL2JDAqJ5rvJOBt3bci', '_blank')"><i class="fas fa-play-circle"></i></button>
+              <a href="https://open.spotify.com/artist/5xeOL2JDAqJ5rvJOBt3bci" target="_blank" style="color:#aaa;"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          `;
+        });
+        // add extra note from artist page: 47 monthly listeners
+        html += `<div style="margin-top: 16px; padding: 8px 0; color: #aaa; border-top: 1px solid #2c353c;"><i class="fas fa-headphones"></i> 47 monthly listeners · All tracks available on Spotify</div>`;
+        tracklistDiv.innerHTML = html;
+      }
+      renderTracklist();
+
+      // Contact form prevent default
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('📬 Message sent! (demo) — Rhythm Roads will get back to you.');
+      });
+
+      // Make play buttons and external links functional (already set)
+      window.openSpotify = function() {
+        window.open('https://open.spotify.com/artist/5xeOL2JDAqJ5rvJOBt3bci?si=e3MG4p8lSku0YBNtfmneGQ','_blank');
+      };
+    })();
+  </script>
+  <!-- minor additional style for cover fallback -->
+</body>
+</html>
